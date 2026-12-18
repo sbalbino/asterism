@@ -1,0 +1,59 @@
+{{define "conteudo"}}<div id="regiao-resumo" data-regiao="resumo">
+<div class="titulo-pagina">
+<p class="meta">{{.Resumo.Texto}}</p>
+<h1>{{.Titulo}}</h1>
+</div>
+<nav class="atalhos" aria-label="Atalhos">
+{{range .Resumo.Atalhos}}<a class="atalho{{if not .N}} atalho-zero{{end}}" href="{{.Href}}"><span class="atalho-nome">{{.Titulo}}</span><span class="atalho-valor"><span class="atalho-n">{{.N}}</span>{{if .Nota}}<span class="selo tom-{{.NotaTom}}">{{.Nota}}</span>{{end}}</span></a>
+{{end}}</nav>
+</div>
+<div class="cols">
+<section class="cartao principal" aria-label="{{.Recentes}}">
+<div class="cabeca-secao"><h2>{{.Recentes}}</h2><a class="abrir-pedidos" href="/pedidos">{{.Abrir}}</a></div>
+<div class="barra-ferramentas">
+<div id="regiao-filtros" data-regiao="filtros">
+<nav class="filtros segmento" aria-label="Filtros">{{range .Filtros}}<a href="{{.Href}}"{{if .Ativo}} class="ativo"{{end}}>{{.Nome}}{{if .N}} <span class="n">{{.N}}</span>{{end}}</a>
+{{end}}</nav>
+</div>
+<form class="busca" method="get" action="/pedidos" role="search">
+{{if .Filtro}}<input type="hidden" name="f" value="{{.Filtro}}" autocomplete="off">
+{{end}}<label class="busca-campo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" value="{{.Busca}}" placeholder="{{.Placeholder}}" aria-label="{{.Placeholder}}" maxlength="200" autocomplete="off"></label>
+<button type="submit" class="primario">Buscar</button>
+</form>
+</div>
+<div id="regiao-lista" data-regiao="lista">
+{{range .Dias}}<div class="dia"><span>{{.Nome}}</span><span>{{.Contagem}}</span></div>
+<ul class="lista">
+{{range .Linhas}}<li{{if .Naolido}} class="naolido"{{end}}><a href="/t/{{.ID}}">{{if .Naolido}}<span class="ponto" role="img" aria-label="Não lido"></span>{{end}}<span class="avatar tom-{{.EstadoTom}}" aria-hidden="true">{{.Iniciais}}</span>
+<span class="linha-texto"><span class="titulo">{{.Titulo}}</span>
+<span class="meta">{{.Quem}} · {{.Tipo}} · {{.Quando}}</span></span>
+<span class="selos">{{if .Estado}}<span class="pilula tom-{{.EstadoTom}}">{{.Estado}}</span>{{end}}{{if .Alerta}} <span class="pilula tom-{{.AlertaTom}}">{{.Alerta}}</span>{{end}}{{if .Modo}} <span class="pilula tom-{{.ModoTom}}">{{.Modo}}</span>{{end}}</span></a></li>
+{{end}}</ul>
+{{else}}<div class="vazio"><p class="vazio-titulo">{{.Vazio.Titulo}}</p><p class="meta">{{.Vazio.Sub}}</p>{{if .Vazio.Link}}<p><a href="{{.Vazio.Link}}">{{.Vazio.LinkTexto}}</a></p>{{end}}</div>
+{{end}}</div>
+</section>
+<aside class="lateral" id="regiao-lateral" data-regiao="lateral">
+<section class="cartao">
+<h2>{{.Resumo.FilaTitulo}} <span class="meta">| {{.Resumo.Fila.Total}}</span></h2>
+{{range .Resumo.Fila.Barras}}<div class="barra-item">
+<div class="barra"><svg width="100%" height="28" aria-hidden="true"><rect class="barra-{{.Classe}}" width="{{.Pct}}%" height="28" rx="8"/></svg></div>
+<div class="barra-rotulo"><span>{{.Rotulo}}</span><strong>{{.N}}</strong></div>
+</div>
+{{end}}</section>
+<section class="cartao">
+<h2>{{.Resumo.EstadoTitulo}}</h2>
+<div class="estado">
+<div class="anel">
+<svg width="110" height="110" viewBox="0 0 180 180" role="img" aria-label="{{.Resumo.Estado.Aria}}"><circle class="anel-trilho" cx="90" cy="90" r="72" fill="none" stroke-width="18"/>
+{{range .Resumo.Estado.Fatias}}{{if .N}}<circle class="anel-{{.Classe}}" cx="90" cy="90" r="72" fill="none" stroke-width="18" stroke-dasharray="{{.Tam}} {{.Resto}}" stroke-dashoffset="{{.Desloc}}" transform="rotate(-90 90 90)"/>
+{{end}}{{end}}</svg>
+<span class="anel-total">{{.Resumo.Estado.Total}}</span>
+</div>
+<ul class="legenda">
+{{range .Resumo.Estado.Fatias}}<li><span><span class="legenda-cor legenda-{{.Classe}}" aria-hidden="true"></span>{{.Rotulo}}</span><strong>{{.N}}</strong></li>
+{{end}}</ul>
+</div>
+{{if .Resumo.Arquivadas}}<p class="meta estado-arquivadas">{{.Resumo.ArquivadasTexto}} · <a href="/pedidos?f=arquivadas">{{.Resumo.ArquivadasVer}}</a></p>
+{{end}}</section>
+</aside>
+</div>{{end}}

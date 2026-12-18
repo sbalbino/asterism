@@ -1,0 +1,7 @@
+{{define "conteudo"}}<div class="chat chat-pedidos">
+<section class="chat-lista" aria-label="{{.Coluna.Aria}}">
+{{template "coluna" .Coluna}}</section>
+<section class="chat-centro chat-vazio" aria-label="{{.ConversaAria}}">
+<div class="vazio"><p class="vazio-titulo">{{.Titulo}}</p><p class="meta">{{.Sub}}</p></div>
+</section>
+</div>{{end}}

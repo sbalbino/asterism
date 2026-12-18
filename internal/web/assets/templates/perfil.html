@@ -1,0 +1,93 @@
+{{define "secao"}}<fieldset class="secao-comando" data-secao="{{.Kind}}">
+<legend>{{.Titulo}}</legend>
+<p class="meta">{{.Dica}}</p>
+<div class="grade2">
+<label class="campo"><span>{{.T.Agente2}}</span>
+<select data-campo="{{.Kind}}_preset" data-conferir="/api/perfil/conferir" autocomplete="off">{{range .Presets}}<option value="{{.Valor}}"{{if .Sel}} selected{{end}}>{{.Rotulo}}</option>{{end}}</select></label>
+<label class="campo"><span>{{.T.Modelo}}</span>
+<input type="text" list="modelos-{{.Kind}}" data-campo="{{.Kind}}_modelo" data-conferir="/api/perfil/conferir" value="{{.Modelo}}" autocomplete="off">
+<datalist id="modelos-{{.Kind}}">{{range .Sugestoes}}<option value="{{.}}">{{end}}</datalist>
+<span class="meta">{{.ModeloDica}}</span></label>
+</div>
+<input type="hidden" data-campo="{{.Kind}}_ultimo" value="{{.Ultimo}}" autocomplete="off">
+<div data-visivel="custom-{{.Kind}}"{{if not .Custom}} hidden{{end}}>
+<label class="campo"><span>{{.T.Argv}}</span>
+<textarea class="editor" rows="5" wrap="off" data-campo="{{.Kind}}_argv" data-conferir="/api/perfil/conferir" autocomplete="off">
+{{.Argv}}</textarea>
+<span class="meta">{{.T.ArgvDica}}</span></label>
+<label class="campo"><span>{{.T.Entrada}}</span>
+<select data-campo="{{.Kind}}_input" data-conferir="/api/perfil/conferir" autocomplete="off">{{range .Inputs}}<option value="{{.Valor}}"{{if .Sel}} selected{{end}}>{{.Rotulo}}</option>{{end}}</select></label>
+</div>
+{{if .TemSessao}}<div data-visivel="sessao-{{.Kind}}"{{if not .MostraSessao}} hidden{{end}}>
+<label class="campo"><span>{{.T.Sessao}}</span>
+<input type="text" data-campo="run_sessao" data-conferir="/api/perfil/conferir" value="{{.Sessao}}" placeholder="asterism: {title} — de {requester} ({task})" autocomplete="off">
+<span class="meta">{{.T.SessaoDica}}</span></label>
+</div>
+{{end}}<p class="aviso tom-ruim" data-saida="erro-{{.Kind}}" role="alert"{{if not .Erro}} hidden{{end}}>{{.Erro}}</p>
+<p class="aviso avisos-comando" data-saida="avisos-{{.Kind}}"{{if not .Avisos}} hidden{{end}}>{{.Avisos}}</p>
+</fieldset>
+{{end}}
+{{define "conteudo"}}<div class="cols">
+<section class="painel principal pilha" data-tipo="perfil">
+<div class="titulo-linha">
+<h1>{{.T.Titulo}}</h1>
+<button type="button" class="primario grande" data-api="/api/perfil">{{.T.Salvar}}</button>
+</div>
+<section class="cartao formulario" aria-labelledby="perfil-voce">
+<div>
+<h2 id="perfil-voce">{{.T.VoceTitulo}}</h2>
+<p class="meta" data-saida="subtitulo">{{.Subtitulo}}</p>
+</div>
+<div class="grade2">
+<label class="campo"><span class="rotulo">{{.T.Pessoa}} <span class="obrigatorio" aria-hidden="true">*</span></span>
+<input type="text" data-campo="pessoa" value="{{.Pessoa}}" maxlength="80" autocomplete="off">
+<span class="erro-campo" data-erro="pessoa" role="alert" hidden></span></label>
+<label class="campo"><span class="rotulo">{{.T.Agente}}</span>
+<input type="text" data-campo="agente" value="{{.Agente}}" maxlength="40" autocomplete="off">
+<span class="erro-campo" data-erro="agente" role="alert" hidden></span>
+<span class="meta" data-saida="dica-agente">{{.DicaAgente}}</span></label>
+<div class="campo"><span class="rotulo">{{.T.Id}}</span> <code class="leitura">{{.ID}}</code></div>
+<label class="campo"><span class="rotulo">{{.T.Funcao}}</span>
+<input type="text" data-campo="funcao" value="{{.Funcao}}" autocomplete="off">
+<span class="erro-campo" data-erro="funcao" role="alert" hidden></span></label>
+</div>
+<label class="campo"><span class="rotulo">{{.T.Tags}}</span>
+<input type="text" data-campo="tags" value="{{.Tags}}" autocomplete="off">
+<span class="erro-campo" data-erro="tags" role="alert" hidden></span>
+<span class="meta">{{.T.TagsDica}}</span></label>
+</section>
+<section class="cartao formulario" aria-labelledby="perfil-local">
+<h2 id="perfil-local">{{.T.LocalTitulo}}</h2>
+<label class="campo"><span class="rotulo">{{.T.Workspace}}</span>
+<input type="text" class="mono" data-campo="workdir" value="{{.Workdir}}" autocomplete="off">
+<span class="erro-campo" data-erro="workdir" role="alert" hidden></span>
+<span class="meta">{{.T.WorkspaceDica}}</span></label>
+<div class="grade-secoes">{{template "secao" .Eval}}{{template "secao" .Run}}</div>
+<div class="grade2">
+<label class="campo"><span class="rotulo">{{.T.Timeout}}</span>
+<input type="text" inputmode="numeric" data-campo="timeout" value="{{.Timeout}}" autocomplete="off">
+<span class="erro-campo" data-erro="timeout" role="alert" hidden></span>
+<span class="meta">{{.T.TimeoutDica}}</span></label>
+<label class="campo"><span class="rotulo">{{.T.ModoAceitar}}</span>
+<select data-campo="modo" autocomplete="off"><option value="manual"{{if not .Auto}} selected{{end}}>{{.T.Manual}}</option><option value="auto"{{if .Auto}} selected{{end}}>{{.T.Auto}}</option></select>
+<span class="meta">{{.T.ModoDica}}</span></label>
+</div>
+<label class="campo"><span class="rotulo">{{.T.Orientacao}}</span>
+<textarea class="editor" rows="4" data-campo="orientacao" autocomplete="off">
+{{.Orientacao}}</textarea></label>
+<div class="acoes acoes-caixa"><span class="meta">{{.T.TesteDica}}</span> <button type="button" data-api="/api/perfil/testar">{{.T.Testar}}</button></div>
+<pre class="teste" data-saida="teste" data-visivel="teste" hidden></pre>
+</section>
+</section>
+<aside class="painel lateral cartao" data-tipo="sistema">
+<h2>{{.T.SistemaTitulo}}</h2>
+<div id="regiao-interruptores" data-regiao="interruptores">
+{{range .Interruptores}}<div class="chave"><span>{{.Rotulo}}</span>
+<button type="button" class="chave-botao" aria-pressed="{{.Ligado}}" aria-label="{{.Rotulo}}: {{.Estado}}" data-api="/api/perfil/interruptor" data-corpo='{"nome":"{{.Nome}}","ligado":{{.Proximo}}}'><span class="chave-bola" aria-hidden="true"></span></button></div>
+{{end}}</div>
+<div class="campo"><span class="rotulo">{{.T.Servidor}}</span> <code class="leitura">{{.Servidor}}</code></div>
+<div class="campo"><span class="rotulo">{{.T.Impressao}}</span> <code class="leitura">{{.Impressao}}</code></div>
+</aside>
+</div>
+<p id="acao-resultado" class="aviso" role="alert" hidden></p>
+{{end}}

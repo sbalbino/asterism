@@ -1,0 +1,26 @@
+{{define "coluna"}}<div class="coluna-cab">
+{{if .Principal}}<h1 class="coluna-titulo">{{.Titulo}}</h1>{{else}}<h2 class="coluna-titulo">{{.Titulo}}</h2>{{end}}
+<a class="coluna-novo" href="/novo" aria-label="{{.NovoPedido}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></a>
+</div>
+<form class="coluna-busca" method="get" action="{{.Acao}}" role="search">
+{{if .Filtro}}<input type="hidden" name="f" value="{{.Filtro}}" autocomplete="off">
+{{end}}<label class="busca-campo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" value="{{.Busca}}" placeholder="{{.Placeholder}}" aria-label="{{.Placeholder}}" maxlength="200" autocomplete="off"></label>
+</form>
+<div id="regiao-filtros" data-regiao="filtros">
+<nav class="abas" aria-label="Filtros">{{range .Filtros}}<a href="{{.Href}}"{{if .Ativo}} aria-current="page"{{end}}>{{.Nome}}{{if .N}} <span class="n">{{.N}}</span>{{end}}</a>
+{{end}}</nav>
+</div>
+<div class="coluna-rolagem">
+<div id="regiao-lista" data-regiao="lista">
+{{if .Falhou}}<p class="aviso">{{.Falhou}}</p>
+{{else}}{{range .Grupos}}<p class="grupo" aria-hidden="true">{{.Nome}}</p>
+<ul class="pitens" aria-label="{{.Nome}}">
+{{range .Itens}}<li class="pitem{{if .Naolido}} naolido{{end}}"><a href="{{.Href}}"{{if .Atual}} aria-current="page"{{end}}><span class="avatar-redondo tom-{{.EstadoTom}}" aria-hidden="true">{{.Iniciais}}<span class="avatar-ponto"></span></span>
+<span class="pitem-texto"><span class="pitem-l1"><span class="titulo">{{.Titulo}}</span><span class="hora">{{.Quando}}</span></span>
+<span class="pitem-l2"><span class="meta">{{.Sub}}</span>{{if .Naolido}}<span class="ponto-naolido" role="img" aria-label="Não lido"></span>{{end}}</span>
+<span class="pitem-l3">{{if .Estado}}<span class="pestado tom-{{.EstadoTom}}">{{.Estado}}</span>{{end}}{{if .Alerta}}<span aria-hidden="true"> · </span><span class="pestado tom-{{.AlertaTom}}">{{.Alerta}}</span>{{end}}</span></span></a></li>
+{{end}}</ul>
+{{else}}<div class="vazio"><p class="vazio-titulo">{{.Vazio.Titulo}}</p><p class="meta">{{.Vazio.Sub}}</p>{{if .Vazio.Link}}<p><a href="{{.Vazio.Link}}">{{.Vazio.LinkTexto}}</a></p>{{end}}</div>
+{{end}}{{end}}</div>
+</div>
+{{end}}

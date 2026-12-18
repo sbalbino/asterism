@@ -1,0 +1,18 @@
+{{define "conteudo"}}<div class="principal pilha">
+<div class="titulo-pagina">
+<a class="voltar" href="/memorias"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>{{.Voltar}}</a>
+<h1>{{.Titulo}}</h1>
+<p class="meta">{{.Autor}} · {{.Quando}}</p>
+{{if .Tags}}<p class="selos">{{range .Tags}}<span class="pilula tom-neutro">{{.}}</span> {{end}}</p>
+{{end}}</div>
+{{if .Minha}}<div class="acoes">
+<a class="botao-primario" href="/memorias/nova?de={{.ID}}">{{.Editar}}</a>
+<button type="button" data-api="/api/memorias/{{.ID}}/retirar" data-confirmar="{{.ConfirmaRetirar}}">{{.Retirar}}</button>
+</div>
+{{end}}<p id="acao-resultado" class="aviso" role="alert" hidden></p>
+<article class="cartao">
+{{if not .TemFormatado}}<p class="aviso">{{.AvisoTexto}}</p>
+{{end}}{{if .TemFormatado}}<div class="md">{{.Formatado}}</div>
+{{else}}<pre class="cru">{{.Corpo}}</pre>
+{{end}}</article>
+</div>{{end}}

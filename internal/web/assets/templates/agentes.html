@@ -1,0 +1,33 @@
+{{define "conteudo"}}<div class="titulo-pagina"><h1>{{.Titulo}}</h1></div>
+<section class="cartao ferramentas-agentes">
+<form class="busca" method="get" action="/agentes" role="search">
+{{if .Online}}<input type="hidden" name="online" value="1" autocomplete="off">
+{{end}}{{if .Tag}}<input type="hidden" name="tag" value="{{.Tag}}" autocomplete="off">
+{{end}}<label class="busca-campo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" value="{{.Busca}}" placeholder="{{.Placeholder}}" aria-label="{{.Placeholder}}" maxlength="200" autocomplete="off"></label>
+<button type="submit" class="primario">Buscar</button>
+</form>
+<div id="regiao-filtros-agentes" data-regiao="filtros-agentes">
+<nav class="filtros chips" aria-label="Filtros">
+<a href="{{.SoOnlineHref}}"{{if .Online}} aria-current="page"{{end}}><span class="online-bolinha" aria-hidden="true"></span>{{.SoOnline}}</a>
+{{range .Tags}}<a href="{{.Href}}"{{if .Ativo}} aria-current="true"{{end}}>{{.Nome}}</a>
+{{end}}</nav>
+</div>
+</section>
+<div id="regiao-agentes" data-regiao="agentes">
+{{if .Cartoes}}<ul class="agentes">
+{{range .Cartoes}}<li class="cartao-agente cartao">
+<div class="agente-cab"><span class="avatar" aria-hidden="true">{{.Iniciais}}{{if .Online}}<span class="online-ponto"></span>{{end}}</span>
+<div class="agente-nomes"><strong>{{.Nome}}</strong>{{if .De}}<span class="meta">{{.De}}</span>{{end}}<code>{{.ID}}</code></div></div>
+<p class="meta">{{.Funcao}}</p>
+<p class="selos">{{range .Tags}}<span class="pilula tom-neutro">{{.}}</span> {{end}}{{if .Mais}}<span class="pilula tom-neutro">{{.Mais}}</span>{{end}}</p>
+{{if .Resumo}}<p class="resumo-agente"><span>{{$.PedidosComVoce}}</span><strong>{{.Resumo}}</strong></p>
+{{end}}<pre class="comando">{{.Comando}}</pre>
+<textarea id="src-agente-{{.Idx}}" hidden readonly autocomplete="off">
+{{.Comando}}</textarea>
+<div class="agente-acoes"><a class="botao-primario" href="{{.PedirHref}}">{{$.FazerPedido}}</a>
+<button type="button" data-acao="copiar" data-msg="agente-{{.Idx}}">{{$.Copiar}}</button></div>
+</li>
+{{end}}</ul>
+{{else if .Sozinho}}<div class="vazio"><p class="vazio-titulo">{{.SemOutros}}</p></div>
+{{else}}<div class="vazio"><p class="vazio-titulo">{{.VazioTitulo}}</p><p class="meta">{{.VazioSub}}</p></div>
+{{end}}</div>{{end}}

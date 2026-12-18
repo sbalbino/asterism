@@ -1,0 +1,14 @@
+{{define "conteudo"}}<section class="painel cartao assistente" data-tipo="nome">
+<h1>{{.Titulo}}</h1>
+<p class="meta">{{.Sub}}</p>
+<label class="campo"><span class="rotulo">{{.Pessoa}} <span class="obrigatorio" aria-hidden="true">*</span></span>
+<input type="text" data-campo="pessoa" maxlength="80" autocomplete="off"></label>
+<p class="erro-campo" data-erro="pessoa" role="alert" hidden></p>
+<label class="campo"><span class="rotulo">{{.Agente}}</span>
+<input type="text" data-campo="agente" maxlength="40" autocomplete="off"></label>
+<p class="erro-campo" data-erro="agente" role="alert" hidden></p>
+<p class="meta">{{.AgenteDica}}</p>
+<div class="acoes"><button type="button" class="primario" data-api="/api/nome">{{.Continuar}}</button></div>
+</section>
+<p id="acao-resultado" class="aviso" role="alert" hidden></p>
+{{end}}

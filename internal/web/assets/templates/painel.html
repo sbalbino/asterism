@@ -1,0 +1,118 @@
+{{define "segredos"}}<ul class="segredos" data-lista-segredos data-substituir="{{.Substituir}}"{{if not .Itens}} hidden{{end}}>
+{{range .Itens}}<li><code>{{.Rotulo}}</code> <button type="button" data-trocar="{{.Indice}}">{{$.Substituir}}</button></li>
+{{end}}</ul>{{end}}
+{{define "editor"}}{{with .}}<details class="escrita">
+<summary>{{.Titulo}}</summary>
+<p class="meta">{{.Sub}}</p>
+<textarea class="editor" rows="8" data-campo="texto" data-segredos data-limpar autocomplete="off"></textarea>
+{{template "segredos" .Segredos}}
+<div class="acoes"><button type="button" data-api="{{.Api}}">{{.Enviar}}</button></div>
+</details>
+{{end}}{{end}}
+{{define "sessao"}}{{with .}}<div class="sessao">
+<div class="sessao-texto"><p class="meta">{{.Titulo}}</p>
+<pre class="comando">{{.Texto}}</pre></div>
+<textarea id="src-sessao" hidden readonly autocomplete="off">
+{{.Nome}}</textarea>
+<button type="button" data-acao="copiar" data-msg="sessao">Copiar</button>
+</div>
+{{end}}{{end}}
+{{define "painel"}}{{if .Tipo}}<section class="painel cartao" data-tipo="{{.Tipo}}" data-chave="{{.Chave}}" data-tarefa="{{.Tarefa}}">
+{{with .Aceite}}<h2>{{.Titulo}} <span class="pilula tom-{{.Tom}}">{{.Resumo}}</span></h2>
+<p class="meta">{{.Sub}}</p>
+<ul class="achados">
+{{range .Achados}}<li><span class="pilula tom-{{.Tom}}">{{.Nivel}}</span> {{.Texto}}
+{{if .Alerta}}<ul class="trechos">
+{{range .Trechos}}<li><span class="meta">{{.Onde}}:</span> <q class="trecho">{{.Texto}}</q></li>
+{{else}}<li class="meta">{{$.T.Sem}}</li>
+{{end}}</ul>
+<div class="parecer" data-parecer="{{.Codigo}}" hidden><strong class="parecer-valor"></strong> <span class="meta">{{$.T.ParecerDo}}:</span> <q class="parecer-porque"></q></div>
+{{end}}</li>
+{{end}}</ul>
+{{if .Numerada}}<p class="meta">{{$.T.NotaNumeracao}}</p>
+{{end}}{{if .TemAlertas}}<p><button type="button" data-api="/api/tasks/{{$.Tarefa}}/parecer" data-ocupado="{{$.T.Consultando}}">{{$.T.PedirParecer}}</button></p>
+{{end}}<p class="meta">{{$.T.Nota}}</p>
+<input type="hidden" data-campo="alto" data-tipo="num" value="{{.Alto}}" autocomplete="off">
+<input type="hidden" data-campo="medio" data-tipo="num" value="{{.Medio}}" autocomplete="off">
+<input type="hidden" data-campo="digest" value="{{.Digest}}" autocomplete="off">
+{{if .TemAlertas}}<label class="ciente"><input type="checkbox" data-campo="ciente" data-libera="aceitar" autocomplete="off"> {{$.T.Ciente}}</label>
+{{end}}<div class="acoes">
+<label>{{$.T.ResponderEm}} <select data-campo="modo" autocomplete="off"><option value="manual"{{if not .Auto}} selected{{end}}>{{$.T.Manual}}</option><option value="auto"{{if .Auto}} selected{{end}}>{{$.T.Auto}}</option></select></label>
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/recusar" data-confirmar="{{$.T.ConfirmaRecusar}}">{{$.T.Recusar}}</button>
+<button type="button" class="{{if .TemAlertas}}aviso{{else}}primario{{end}}" data-botao="aceitar" data-api="/api/tasks/{{$.Tarefa}}/aceitar"{{if .TemAlertas}} disabled{{end}}>{{if .TemAlertas}}{{$.T.AceitarMesmo}}{{else}}{{$.T.Aceitar}}{{end}}</button>
+</div>
+{{template "editor" .Responder}}
+{{end}}{{with .Trabalho}}<h2>{{.Titulo}}</h2>
+<p class="meta">{{.Sub}}</p>
+{{if .Rodando}}<div class="acoes"><button type="button" data-api="/api/tasks/{{$.Tarefa}}/interromper">{{$.T.Interromper}}</button></div>
+{{else}}<p class="meta">{{.SemRascunho}}</p>
+<div class="acoes">
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/falhar">{{$.T.MarcarFalha}}</button>
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/rodar">{{$.T.ExecutarDeNovo}}</button>
+</div>
+{{end}}{{template "sessao" .Sessao}}
+{{end}}{{with .Recusa}}<h2>{{.Titulo}}</h2>
+<div class="motivos tom-{{.Tom}}">
+<strong>{{.Veredito}}</strong>
+{{if .Erro}}<p>{{.Erro}}</p>
+{{end}}{{if .Motivos}}<ul>
+{{range .Motivos}}<li>{{.}}</li>
+{{end}}</ul>
+{{end}}<p class="meta">{{.Avaliado}}</p>
+</div>
+<p class="meta">{{$.T.MensagemRecusa}}</p>
+<textarea class="editor" rows="8" data-campo="corpo" data-segredos data-trava="enviar" autocomplete="off">
+{{.Corpo}}</textarea>
+{{template "segredos" .Segredos}}
+<div class="acoes">
+<button type="button" class="primario" data-botao="enviar" data-api="/api/tasks/{{$.Tarefa}}/enviar"{{if .Segredos.Itens}} disabled{{end}}>{{$.T.EnviarRecusa}}</button>
+<button type="button" class="aviso" data-api="/api/tasks/{{$.Tarefa}}/rodar" data-corpo='{"pular":true}'>{{$.T.ExecutarMesmo}}</button>
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/recusar">{{$.T.RecusarSemMsg}}</button>
+</div>
+<div class="mantido" data-mantido hidden><p class="meta">{{$.T.ErroMantido}}</p>
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/descartar">{{$.T.ErroMantidoDescartar}}</button></div>
+{{end}}{{with .Rascunho}}<h2>{{.Titulo}}</h2>
+{{if .Erro}}<p class="aviso tom-ruim">{{.Erro}}</p>
+<div class="acoes">
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/recusar" data-confirmar="{{$.T.ConfirmaDescartar}}">{{$.T.Descartar}}</button>
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/falhar">{{$.T.MarcarFalha}}</button>
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/rodar">{{$.T.ExecutarDeNovo}}</button>
+</div>
+{{template "editor" .Responder}}
+{{else}}{{if .Faixa}}<p class="aviso">{{.Faixa}}</p>
+{{end}}{{if .Sub}}<p class="meta">{{.Sub}}</p>
+{{end}}<textarea class="editor" rows="12" data-campo="corpo" data-segredos data-trava="enviar" autocomplete="off">
+{{.Corpo}}</textarea>
+{{template "segredos" .Segredos}}
+<label class="obs"><span class="meta">{{$.T.ObsRotulo}}</span>
+<textarea class="nota" rows="2" data-campo="nota" placeholder="{{$.T.ObsDica}}" autocomplete="off"></textarea></label>
+<div class="acoes">
+<button type="button" class="primario" data-botao="enviar" data-api="/api/tasks/{{$.Tarefa}}/enviar"{{if .Segredos.Itens}} disabled{{end}}>{{$.T.Enviar}}</button>
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/recusar" data-confirmar="{{$.T.ConfirmaDescartar}}">{{$.T.Descartar}}</button>
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/falhar">{{$.T.MarcarFalha}}</button>
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/rodar">{{$.T.ExecutarDeNovo}}</button>
+</div>
+<div class="mantido" data-mantido hidden><p class="meta">{{$.T.ErroMantido}}</p>
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/descartar">{{$.T.ErroMantidoDescartar}}</button></div>
+{{template "editor" .Responder}}
+{{end}}{{template "sessao" .Sessao}}
+{{end}}{{with .Caixa}}<h2>{{.Titulo}}</h2>
+<p class="meta">{{.Sub}}</p>
+<textarea class="editor" rows="12" data-campo="corpo" data-segredos data-trava="aprovar" autocomplete="off">
+{{.Corpo}}</textarea>
+{{template "segredos" .Segredos}}
+<label class="obs"><span class="meta">{{$.T.ObsRotulo}}</span>
+<textarea class="nota" rows="2" data-campo="nota" placeholder="{{$.T.ObsDica}}" autocomplete="off"></textarea></label>
+<div class="acoes">
+<button type="button" class="primario" data-botao="aprovar" data-api="/api/tasks/{{$.Tarefa}}/aprovar"{{if .Segredos.Itens}} disabled{{end}}>{{$.T.Aprovar}}</button>
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/descartar-caixa">{{$.T.DescartarCaixa}}</button>
+</div>
+<div class="mantido" data-mantido hidden><p class="meta">{{$.T.ErroMantido}}</p>
+<button type="button" data-api="/api/tasks/{{$.Tarefa}}/descartar-caixa">{{$.T.ErroMantidoDescartar}}</button></div>
+{{template "editor" .Responder}}
+{{end}}{{with .Info}}{{if .Titulo}}<h2>{{.Titulo}}</h2>
+{{end}}{{if .Sub}}<p class="meta">{{.Sub}}</p>
+{{end}}{{if or .Recusar .Cancelar}}<div class="acoes">{{if .Recusar}}<button type="button" data-api="/api/tasks/{{$.Tarefa}}/recusar" data-confirmar="{{$.T.ConfirmaRecusar}}">{{$.T.Recusar}}</button>{{end}}{{if .Cancelar}}<button type="button" data-api="/api/tasks/{{$.Tarefa}}/cancelar" data-confirmar="{{$.T.ConfirmaCancelar}}">{{$.T.CancelarPedido}}</button>{{end}}</div>
+{{end}}{{template "editor" .Contexto}}{{template "sessao" .Sessao}}
+{{end}}</section>
+{{end}}{{end}}

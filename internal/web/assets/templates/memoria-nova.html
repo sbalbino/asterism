@@ -1,0 +1,22 @@
+{{define "conteudo"}}<div class="principal pilha">
+<div class="titulo-pagina">
+<a class="voltar" href="/memorias"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>{{.Voltar}}</a>
+<h1>{{.Titulo}}</h1>
+<p class="meta">{{.Sub}}</p>
+</div>
+<section class="painel cartao formulario" data-tipo="memoria">
+<label class="campo"><span class="rotulo">{{.CampoTitulo}}</span>
+<input type="text" class="titulo-novo" data-campo="titulo" value="{{.ValorTitulo}}" maxlength="200" autocomplete="off"></label>
+<label class="campo"><span class="rotulo">{{.CampoTags}}</span>
+<input type="text" data-campo="tags" value="{{.ValorTags}}" autocomplete="off"><span class="meta">{{.CampoTagsDica}}</span></label>
+<p class="rotulo campo">{{.CampoTexto}}</p>
+<textarea class="editor" rows="14" data-campo="texto" data-segredos aria-label="{{.CampoTexto}}" autocomplete="off">
+{{.ValorTexto}}</textarea>
+{{template "segredos" .Segredos}}
+<div class="acoes acoes-rodape">
+<span></span>
+<button type="button" class="primario grande" data-api="{{.Api}}">{{.Enviar}}</button>
+</div>
+</section>
+<p id="acao-resultado" class="aviso" role="alert" hidden></p>
+</div>{{end}}

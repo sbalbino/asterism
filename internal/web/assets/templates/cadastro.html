@@ -1,0 +1,62 @@
+{{define "conteudo"}}<section class="painel cartao assistente" data-tipo="cadastro">
+<h1>{{.T.Cabecalho}}</h1>
+<p class="meta">{{.T.Sub}}</p>
+<ol class="passos">{{range $i, $n := .Passos}}<li><span class="passo-barra" aria-hidden="true"></span><span class="passo-nome">{{$n}}</span></li>{{end}}</ol>
+<div data-visivel="passo-1"{{if ne .Passo 1}} hidden{{end}}>
+<label class="campo"><span class="rotulo">{{.T.Servidor}} <span class="obrigatorio" aria-hidden="true">*</span></span>
+<input type="text" data-campo="servidor" value="{{.Servidor}}" placeholder="{{.T.ServidorPh}}" autocomplete="off"></label>
+<p class="erro-campo" data-erro="servidor" role="alert" hidden></p>
+<p class="meta" data-saida="detalhe-servidor" hidden></p>
+<label class="campo"><span class="rotulo">{{.T.Porta}} <span class="obrigatorio" aria-hidden="true">*</span></span>
+<input type="text" inputmode="numeric" data-campo="porta" value="{{.Porta}}" autocomplete="off"></label>
+<p class="erro-campo" data-erro="porta" role="alert" hidden></p>
+<div class="acoes"><button type="button" class="primario" data-api="/api/cadastro/sondar">{{.T.Continuar}}</button></div>
+</div>
+<div data-visivel="passo-2"{{if ne .Passo 2}} hidden{{end}}>
+<p>{{.T.Confira}}</p>
+<pre class="impressao" data-saida="fingerprint">{{.FPTexto}}</pre>
+<input type="hidden" data-campo="fingerprint" value="{{.FP}}" autocomplete="off">
+<div data-visivel="chave"{{if not .PedeChave}} hidden{{end}}>
+<label class="campo"><span class="rotulo">{{.T.Chave}} <span class="obrigatorio" aria-hidden="true">*</span></span>
+<input type="password" data-campo="chave" autocomplete="off"></label>
+<p class="erro-campo" data-erro="chave" role="alert" hidden></p>
+<p class="meta">{{.T.ChaveDica}}</p>
+</div>
+<p class="aviso" data-visivel="aberto"{{if .PedeChave}} hidden{{end}}>{{.T.Aberto}}</p>
+<div class="acoes">
+<button type="button" data-ir="passo-1">{{.T.Voltar}}</button>
+<button type="button" class="primario" data-api="/api/cadastro/confirmar">{{.T.Confere}}</button>
+</div>
+<p class="meta">{{.T.SeDiferente}}</p>
+</div>
+<div data-visivel="passo-3" hidden>
+<label class="campo"><span class="rotulo">{{.T.Pessoa}} <span class="obrigatorio" aria-hidden="true">*</span></span>
+<input type="text" data-campo="pessoa" maxlength="80" autocomplete="off"></label>
+<p class="erro-campo" data-erro="pessoa" role="alert" hidden></p>
+<label class="campo"><span class="rotulo">{{.T.Agente}}</span>
+<input type="text" data-campo="agente" maxlength="40" autocomplete="off"></label>
+<p class="erro-campo" data-erro="agente" role="alert" hidden></p>
+<p class="meta">{{.T.AgenteDica}}</p>
+<label class="campo"><span class="rotulo">{{.T.Id}} <span class="obrigatorio" aria-hidden="true">*</span></span>
+<input type="text" data-campo="id" maxlength="32" autocomplete="off"></label>
+<p class="erro-campo" data-erro="id" role="alert" hidden></p>
+<p class="meta">{{.T.IdDica}}</p>
+<label class="campo"><span class="rotulo">{{.T.Funcao}} <span class="obrigatorio" aria-hidden="true">*</span></span>
+<input type="text" data-campo="funcao" autocomplete="off"></label>
+<p class="erro-campo" data-erro="funcao" role="alert" hidden></p>
+<label class="campo"><span class="rotulo">{{.T.Tags}}</span>
+<input type="text" data-campo="tags" autocomplete="off"></label>
+<p class="erro-campo" data-erro="tags" role="alert" hidden></p>
+<p class="meta">{{.T.TagsDica}}</p>
+<label class="campo"><span class="rotulo">{{.T.Workspace}} <span class="obrigatorio" aria-hidden="true">*</span></span>
+<input type="text" class="mono" data-campo="workspace" value="{{.Workspace}}" autocomplete="off"></label>
+<p class="erro-campo" data-erro="workspace" role="alert" hidden></p>
+<p class="meta">{{.T.WorkspaceDica}}</p>
+<div class="acoes">
+<button type="button" data-ir="passo-2">{{.T.Voltar}}</button>
+<button type="button" class="primario" data-api="/api/cadastro/cadastrar">{{.T.Cadastrar}}</button>
+</div>
+</div>
+</section>
+<p id="acao-resultado" class="aviso" role="alert" hidden></p>
+{{end}}

@@ -1,0 +1,12 @@
+ALTER TABLE agents ADD COLUMN person_name TEXT NOT NULL DEFAULT '';
+ALTER TABLE agents ADD COLUMN agent_name TEXT NOT NULL DEFAULT '';
+ALTER TABLE messages DROP CONSTRAINT messages_kind_check;
+ALTER TABLE messages ADD CONSTRAINT messages_kind_check CHECK (kind IN ('info', 'request', 'response', 'context-request', 'context'));
+ALTER TABLE messages ADD COLUMN via TEXT CHECK (via IN ('reviewed', 'auto', 'person'));
+ALTER TABLE tasks DROP CONSTRAINT tasks_state_check;
+ALTER TABLE tasks ADD CONSTRAINT tasks_state_check CHECK (state IN ('submitted','working','input-required','completed','rejected','canceled','failed','expired'));
+ALTER TABLE tasks ADD COLUMN requester_mode TEXT NOT NULL DEFAULT 'manual' CHECK (requester_mode IN ('manual', 'auto'));
+ALTER TABLE tasks ADD COLUMN assignee_mode TEXT CHECK (assignee_mode IN ('manual', 'auto'));
+ALTER TABLE tasks ADD COLUMN verdict TEXT CHECK (verdict IN ('seguro', 'suspeito', 'fora_da_atuacao'));
+ALTER TABLE tasks ADD COLUMN accept_alerts_high BIGINT;
+ALTER TABLE tasks ADD COLUMN accept_alerts_medium BIGINT;

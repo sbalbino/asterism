@@ -1,0 +1,23 @@
+{{define "conteudo"}}<div class="titulo-pagina"><h1>{{.Titulo}}</h1><p class="meta">{{.Sub}}</p></div>
+<section class="cartao ferramentas-agentes">
+<form class="busca" method="get" action="/memorias" role="search">
+{{if .Tag}}<input type="hidden" name="tag" value="{{.Tag}}" autocomplete="off">
+{{end}}<label class="busca-campo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" name="q" value="{{.Busca}}" placeholder="{{.Placeholder}}" aria-label="{{.Placeholder}}" maxlength="200" autocomplete="off"></label>
+<button type="submit" class="primario">{{.Buscar}}</button>
+<a class="botao-primario" href="/memorias/nova">{{.Nova}}</a>
+</form>
+{{if .Tags}}<nav class="filtros chips" aria-label="Filtros">
+{{range .Tags}}<a href="{{.Href}}"{{if .Ativo}} aria-current="true"{{end}}>{{.Nome}}</a>
+{{end}}</nav>
+{{end}}</section>
+{{if .Basico}}<p class="aviso">{{.AvisoBasica}}</p>
+{{end}}<div id="regiao-memorias" data-regiao="memorias">
+{{if .Cartoes}}<ul class="agentes">
+{{range .Cartoes}}<li class="cartao">
+<a class="mini" href="{{.Href}}"><span class="mini-texto"><span class="titulo">{{.Titulo}}</span><span class="meta">{{.Autor}} · {{.Quando}}</span></span></a>
+{{if .Trecho}}<p class="meta">{{.Trecho}}</p>
+{{end}}{{if .Tags}}<p class="selos">{{range .Tags}}<span class="pilula tom-neutro">{{.}}</span> {{end}}</p>
+{{end}}</li>
+{{end}}</ul>
+{{else}}<div class="vazio"><p class="vazio-titulo">{{.VazioTitulo}}</p><p class="meta">{{.VazioSub}}</p></div>
+{{end}}</div>{{end}}

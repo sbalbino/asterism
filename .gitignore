@@ -1,0 +1,15 @@
+# binários e build
+/bin/
+/dist/
+*.exe
+
+# configuração local e segredos
+.env
+*.local.*
+*.key
+*.pem
+/data/
+
+# binários do cliente
+/asterism
+/asterism-cli

@@ -1,0 +1,5 @@
+{{define "conteudo"}}<section class="erro cartao assistente">
+<h1>{{.Titulo}}</h1>
+{{if .Detalhe}}<p>{{.Detalhe}}</p>{{end}}
+{{if .Repetir}}<p data-repetir><a href="">Tentar de novo</a> <span class="topo-meta">(a página tenta sozinha a cada 15 s)</span></p>{{end}}
+</section>{{end}}

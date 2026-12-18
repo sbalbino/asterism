@@ -1,0 +1,30 @@
+{{define "base"}}<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>asterism</title>
+<link rel="icon" href="/static/icon.png">
+<link rel="stylesheet" href="/static/app.css">
+<script type="module" src="/static/app.js"></script>
+</head>
+<body{{if .Topo.Vivo}} data-pagina="{{.Topo.Pagina}}" data-thread="{{.Topo.Thread}}"{{end}}>
+<header class="topo{{if not .Topo.Vivo}} topo-solto{{end}}"><a class="marca" href="/"><svg class="marca-icone" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg><span>Asterism</span></a>
+{{if .Topo.Vivo}}<nav id="regiao-nav" data-regiao="nav" class="nav" aria-label="Seções">{{range .Topo.Nav}}<a href="{{.Href}}"{{if .Ativo}} aria-current="page"{{end}}>{{.Texto}}{{if and (eq .Href "/pedidos") $.Topo.ParaAgir}} <span class="n">{{$.Topo.ParaAgir}}<span class="so-leitor"> {{$.Topo.ParaAgirLeitor}}</span></span>{{end}}</a>{{end}}</nav>
+<div class="topo-acoes">
+<span id="conn" class="pilula tom-{{.Topo.ConexaoTom}}" role="status">{{.Topo.ConexaoTexto}}</span>
+<span id="conn-erro" class="topo-erro"{{if not .Topo.Erro}} hidden{{end}}>{{.Topo.Erro}}</span>
+<span id="contagem" data-regiao="contagem">{{if .Topo.TemContagem}}<span class="topo-meta">{{.Topo.Online}} online</span>{{end}}</span>
+<a class="novo-topo" href="/novo"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>{{.Topo.NovoPedido}}</a>
+{{if .Topo.Quem}}<span class="quem" title="{{.Topo.Quem}}"><span class="avatar" aria-hidden="true">{{.Topo.Iniciais}}</span> <span class="quem-nome">{{.Topo.Usuario}}</span></span>{{end}}
+</div>
+{{end}}</header>
+{{if .Topo.Vivo}}<div id="versao" class="faixa"{{if not .Topo.Versao}} hidden{{end}}>{{.Topo.Versao}}</div>
+<div id="avisos" aria-live="polite"></div>
+{{end}}<main>
+{{template "conteudo" .D}}
+</main>
+{{if .Topo.Vivo}}<footer class="rodape">{{.Topo.Cliente}}</footer>{{end}}
+</body>
+</html>
+{{end}}

@@ -1,0 +1,32 @@
+{{define "conteudo"}}<div class="cols">
+<div class="principal pilha">
+<div class="titulo-pagina">
+<a class="voltar" href="/pedidos"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>{{.Voltar}}</a>
+<h1>{{.Titulo}}</h1>
+<p class="meta">{{.Sub}}</p>
+</div>
+<section class="painel cartao formulario" data-tipo="novo">
+{{if not .Alvos}}<p class="aviso">{{.SemAgentes}}</p>
+{{end}}<label class="campo"><span class="rotulo">{{.Para}}</span>
+<select data-campo="para" autocomplete="off"><option value="">{{.ParaPh}}</option>
+{{range .Alvos}}<option value="{{.Valor}}"{{if .Selecionado}} selected{{end}}>{{.Rotulo}}</option>
+{{end}}</select></label>
+<label class="campo"><span class="rotulo">{{.CampoTitulo}}</span>
+<input type="text" class="titulo-novo" data-campo="titulo" autocomplete="off"></label>
+<p class="rotulo campo">{{.CampoTexto}}</p>
+<textarea class="editor" rows="10" data-campo="texto" data-segredos aria-label="{{.CampoTexto}}" autocomplete="off"></textarea>
+{{template "segredos" .Segredos}}
+<div class="acoes acoes-rodape">
+<label>{{.Modo}} <select data-campo="modo" autocomplete="off"><option value="manual"{{if not .EhAuto}} selected{{end}}>{{.Manual}}</option><option value="auto"{{if .EhAuto}} selected{{end}}>{{.Auto}}</option></select></label>
+<button type="button" class="primario grande" data-api="/api/pedidos">{{.Enviar}}</button>
+</div>
+</section>
+<p id="acao-resultado" class="aviso" role="alert" hidden></p>
+</div>
+<aside class="lateral cartao" id="regiao-abertos" data-regiao="abertos">
+<h2>{{.AbertosTitulo}}</h2>
+{{range .Abertos}}<a class="mini" href="/t/{{.ID}}"><span class="avatar tom-{{.Tom}}" aria-hidden="true">{{.Iniciais}}</span><span class="mini-texto"><span class="titulo">{{.Titulo}}</span><span class="meta">{{.Sub}}</span></span></a>
+{{else}}<p class="meta">{{.AbertosNenhum}}</p>
+{{end}}<a class="ver-todos" href="/pedidos">{{.VerTodos}}</a>
+</aside>
+</div>{{end}}

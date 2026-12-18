@@ -1,0 +1,63 @@
+{{define "conteudo"}}<div class="chat chat-thread">
+<section class="chat-lista" aria-label="{{.Coluna.Aria}}">
+{{template "coluna" .Coluna}}</section>
+<section class="chat-centro" aria-label="{{.ConversaAria}}">
+<div id="regiao-cab" data-regiao="cab" class="chat-cab">
+<a class="voltar chat-voltar" href="/pedidos{{.Coluna.Qs}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>{{.Voltar}}</a>
+<span class="avatar tom-{{.Cab.EstadoTom}}" aria-hidden="true">{{.Cab.Iniciais}}</span>
+<div class="chat-cab-texto"><h1>{{.Cab.Titulo}}</h1>
+<p class="meta">{{.Cab.Rota}} <span aria-hidden="true">·</span> {{.Cab.Tipo}}</p></div>
+{{with .Cab.Modo}}<div class="modo"><span class="so-leitor">{{.Rotulo}}</span>
+<span class="segmento segmento-modo" role="group" aria-label="{{.Rotulo}}">
+<button type="button" class="modo-op" aria-pressed="{{if .EhAuto}}false{{else}}true{{end}}" data-api="{{.Api}}" data-corpo='{"modo":"manual"}'{{if not .EhAuto}} disabled{{end}}>{{.Manual}}</button>
+<button type="button" class="modo-op" aria-pressed="{{if .EhAuto}}true{{else}}false{{end}}" data-api="{{.Api}}" data-corpo='{"modo":"auto"}'{{if .EhAuto}} disabled{{end}}>{{.Auto}}</button>
+</span></div>
+{{end}}{{if .Cab.Soltar}}<button type="button" data-api="{{.Cab.Soltar}}">{{.Cab.SoltarTexto}}</button>
+{{end}}{{if .Cab.Arquivo}}<button type="button" data-api="{{.Cab.Arquivo}}">{{.Cab.ArquivoTexto}}</button>
+{{end}}</div>{{if .Cab.Arquivada}}
+<p class="meta chat-aviso">{{.Cab.Arquivada}}</p>{{end}}
+<p id="acao-resultado" class="aviso chat-aviso" role="alert" hidden></p>
+<div class="chat-msgs"><div class="chat-msgs-in">
+<div id="mensagens" class="pilha-msgs">
+{{range .Mensagens}}<article class="msg balao {{if .Minha}}balao-minha{{else}}balao-outro{{end}}" id="msg-{{.ID}}">
+<header><span class="avatar" aria-hidden="true">{{.Iniciais}}</span><strong>{{.Rotulo}}</strong> <span class="pilula tom-neutro tipo">{{.Tipo}}</span> <span class="meta">{{.Quando}}</span></header>
+{{if .Aviso}}<p class="aviso">Aberta em texto: o formato esconderia trechos desta mensagem.</p>
+{{end}}{{if .Marcado}}<p class="aviso" id="faixa-{{.ID}}"{{if not .MostraFormatado}} hidden{{end}}>O pré-check deu alertas neste pedido. Clique em "Ver texto" para ver os trechos marcados.</p>
+{{end}}{{if .TemFormatado}}<div class="md" id="fmt-{{.ID}}"{{if not .MostraFormatado}} hidden{{end}}>{{.Formatado}}</div>
+{{end}}<pre class="cru" id="cru-{{.ID}}"{{if .MostraFormatado}} hidden{{end}}>
+{{$m := .Marcado}}{{range .Cru}}{{if .Invisible}}<mark class="inv">{{.Text}}</mark>{{else if and .Marked $m}}<mark>{{.Text}}</mark>{{else}}{{.Text}}{{end}}{{end}}</pre>
+<textarea id="src-{{.ID}}" hidden readonly autocomplete="off">
+{{.Fonte}}</textarea>
+<footer>{{if .TemFormatado}}<button type="button" data-acao="alternar" data-msg="{{.ID}}">{{if .MostraFormatado}}Ver texto{{else}}Ver formatado{{end}}</button> {{end}}<button type="button" data-acao="copiar" data-msg="{{.ID}}">Copiar</button>{{if .Via}} <span class="meta">{{.Via}}</span>{{end}}</footer>
+</article>
+{{end}}</div>
+<div id="regiao-revisao" data-regiao="revisao" class="revisao" data-chave="{{.Revisao.Chave}}">
+{{template "painel" .Revisao}}</div>
+</div></div>
+<div id="regiao-continuar" data-regiao="continuar" class="chat-rodape" data-chave="{{.ChaveContinuar}}">
+{{with .Continuar}}<section class="painel compositor" data-tipo="continuar">
+<textarea class="editor" rows="2" data-campo="texto" data-segredos data-limpar aria-label="{{.Titulo}}" placeholder="{{.Placeholder}}" autocomplete="off"></textarea>
+{{template "segredos" .Segredos}}
+<button type="button" class="primario" data-api="{{.Api}}">{{.Enviar}}</button>
+<div class="compositor-rodape"><label>{{.Modo}} <select data-campo="modo" autocomplete="off"><option value="manual"{{if not .EhAuto}} selected{{end}}>{{.Manual}}</option><option value="auto"{{if .EhAuto}} selected{{end}}>{{.Auto}}</option></select></label>
+<span class="meta">{{.Sub}}</span></div>
+</section>
+{{end}}</div>
+</section>
+<aside class="chat-direita" aria-label="{{.EstadoAria}}">
+<div id="regiao-estado" data-regiao="estado" class="cartao-lateral">
+<div class="cartao-cab"><h2>{{.EstadoTitulo}}</h2>{{if .Cab.Estado}}<span class="pilula tom-{{.Cab.EstadoTom}}">{{.Cab.Estado}}</span>{{end}}</div>
+{{with .Painel.Trabalho}}{{if .Etapas}}<ol class="etapas">
+{{range .Etapas}}<li class="etapa-{{.Estado}}">{{.Texto}}<span class="so-leitor"> ({{.Estado}})</span></li>
+{{end}}</ol>
+{{end}}{{end}}</div>
+<div id="regiao-painel" data-regiao="painel" data-chave="{{.Painel.Chave}}">
+{{template "painel" .Painel}}</div>
+<div id="regiao-detalhes" data-regiao="detalhes" class="cartao-lateral">
+<h2>{{.DetalhesTitulo}}</h2>
+<dl class="detalhes">
+{{range .Detalhe}}<dt>{{.Rotulo}}</dt><dd>{{.Valor}}</dd>
+{{end}}</dl>
+</div>
+</aside>
+</div>{{end}}
